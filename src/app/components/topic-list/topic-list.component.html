@@ -1,0 +1,32 @@
+<div class="container mt-4">
+  <h2 class="mb-3">📘 Learning Topics</h2>
+
+  <div *ngIf="loading" class="alert alert-info">Loading topics...</div>
+
+  <table *ngIf="!loading && topics.length > 0" class="table table-bordered table-striped">
+    <thead class="table-dark">
+      <tr>
+        <th>#</th>
+        <th>Topic</th>
+        <th>Summary</th>
+        <th>Remarks</th>
+        <th>Created At</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let t of topics; let i=index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ t.topic }}</td>
+        <td>{{ t.summary }}</td>
+        <td>{{ t.remarks }}</td>
+        <td>{{ t.createdAt }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!loading && topics.length === 0" class="alert alert-warning">
+    No topics found.
+  </div>
+</div>
+
+

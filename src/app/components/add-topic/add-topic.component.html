@@ -1,0 +1,18 @@
+<h2>➕ Add New Angular Topic</h2>
+
+<form (ngSubmit)="addTopic()">
+
+  <label>Topic:</label>
+  <input type="text" [(ngModel)]="topic" name="topic" required>
+
+  <label>Summary:</label>
+  <textarea [(ngModel)]="summary" name="summary" required></textarea>
+
+  <label>Remarks:</label>
+  <input type="text" [(ngModel)]="remarks" name="remarks">
+
+  <button type="submit" [disabled]="isSubmitting">
+    {{ isSubmitting ? 'Adding...' : 'Add Topic' }}
+  </button>
+
+</form>
